@@ -1,0 +1,854 @@
+/* Team workspace shares the participant's paper, type scale and violet accent. */
+body[data-team] {
+  --paper: #f5f4fa;
+  --text: #212032;
+  --dim: #5d586f;
+  --rule: #21163025;
+  --accent: #6541bd;
+  --panel: #ffffff8c;
+  --soft: #6945be10;
+  --alert: #af2548;
+  --rail: clamp(195px, 17vw, 248px);
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font:
+    15px/1.48 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+}
+html[data-theme="dark"] body[data-team] {
+  --paper: #101010;
+  --text: #f7f6fa;
+  --dim: #b7b4be;
+  --rule: #ffffff24;
+  --accent: #c2a2ff;
+  --panel: #ffffff08;
+  --soft: #c3a3ff17;
+  --alert: #ff949f;
+  color-scheme: dark;
+}
+body[data-team] * {
+  box-sizing: border-box;
+}
+body[data-team] :is(a, button, select, input, textarea) {
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+body[data-team] :is(button, a, select, summary) {
+  cursor: pointer;
+}
+body[data-team] :is(button, a, summary):hover {
+  color: var(--accent);
+}
+body[data-team] :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+body[data-team] [hidden] {
+  display: none !important;
+}
+body[data-team] button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+body[data-team] :is(h1, h2, h3, p) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+body[data-team] h1 {
+  font-size: clamp(34px, 3.8vw, 63px);
+  line-height: 1.06;
+  letter-spacing: -0.065em;
+  font-weight: 700;
+}
+body[data-team] h2 {
+  font-size: clamp(21px, 1.75vw, 30px);
+  line-height: 1.13;
+  letter-spacing: -0.045em;
+}
+body[data-team] h3 {
+  font-size: 17px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+}
+body[data-team] small,
+.desk .hint {
+  font-size: 13px;
+  color: var(--dim);
+  font-weight: 400;
+}
+body[data-team] p {
+  margin: 10px 0 16px;
+}
+body[data-team] .flex,
+body[data-team] .row {
+  display: flex;
+  align-items: center;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+}
+body[data-team] .row {
+  justify-content: space-between;
+}
+body[data-team] .rail {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--rail);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--rule);
+  padding: 0 16px 24px;
+  overflow: auto;
+  background: var(--paper);
+  z-index: 50;
+}
+.rail .studioBrand,
+.workspace header {
+  height: 78px;
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+.rail .studioBrand {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -1.2px;
+  gap: 8px;
+  margin-left: 6px;
+}
+.studioBrand img {
+  width: 26px;
+}
+.railGroup {
+  margin: 23px 0 30px;
+}
+.railGroup small,
+.memberTop small,
+.desk .entry small,
+.desk .signal small {
+  font:
+    11px/1.45 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  color: var(--accent);
+}
+.railGroup small {
+  display: block;
+  margin: 0 0 10px 12px;
+  color: var(--dim);
+}
+.railGroup a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px !important;
+  color: var(--dim) !important;
+  border-radius: 8px;
+  margin: 2px 0;
+  font-size: 15px !important;
+}
+.railGroup a:hover,
+.railGroup a[aria-current] {
+  color: var(--accent) !important;
+  background: var(--soft) !important;
+}
+.railGroup a[aria-current] {
+  font-weight: 600;
+}
+.railGroup b {
+  font:
+    12px ui-monospace,
+    monospace;
+  margin-left: auto;
+  color: var(--accent);
+}
+.railBottom {
+  margin-top: auto;
+  display: grid;
+  gap: 6px;
+  padding: 20px 8px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+}
+.railBottom small {
+  font-size: 11px !important;
+}
+#localModel:before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  background: var(--accent);
+  margin-right: 7px;
+}
+#localModel.offline:before {
+  background: var(--alert);
+}
+.workspace {
+  margin-left: var(--rail);
+  padding: 0 clamp(20px, 3.6vw, 72px);
+  max-width: 1650px;
+}
+.workspace header {
+  gap: 22px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.workspace .crumb {
+  color: var(--dim);
+}
+.workspace .crumb i {
+  color: var(--accent);
+  margin: 0 9px;
+  font:
+    14px ui-monospace,
+    monospace;
+}
+.workspace .goMember {
+  margin-left: auto;
+  color: var(--accent);
+}
+.workspace .theme-toggle {
+  width: 30px;
+  font-size: 23px;
+  line-height: 1;
+}
+#showRail {
+  display: none;
+}
+.desk {
+  padding: 36px 0 75px;
+}
+.desk .title {
+  margin-bottom: 32px;
+}
+.desk .row a,
+.desk .ghost,
+.desk .project-url,
+.desk .case a {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 500;
+}
+body[data-team] :is(.primary, .soft) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 12px 17px;
+  border-radius: 7px;
+  transition: background 0.2s;
+  color: var(--accent);
+  background: var(--soft);
+}
+body[data-team] .primary,
+body[data-team] .primary:hover {
+  background: var(--accent);
+  color: var(--paper);
+}
+body[data-team] :is(.primary, .soft):hover {
+  filter: brightness(1.09);
+}
+.desk .layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.29fr) minmax(0, 1fr);
+  gap: clamp(18px, 2.5vw, 44px);
+  align-items: start;
+}
+.desk .stack {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+.desk article {
+  padding: clamp(16px, 1.7vw, 28px);
+  background: var(--panel);
+  border-radius: 15px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.desk article :is(h2, h3) {
+  margin-bottom: 12px;
+}
+.desk article .row > h2 {
+  margin: 0;
+}
+.desk article > .row:first-child {
+  margin-bottom: 16px;
+}
+.desk article > :last-child,
+.desk .entry p:last-child {
+  margin-bottom: 0;
+}
+.desk .entry,
+.desk details,
+.desk .case,
+.desk .person,
+#mentorQueue > p,
+#studioNotes p {
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+.desk summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+  list-style: none;
+}
+.desk summary::-webkit-details-marker {
+  display: none;
+}
+.desk summary b {
+  margin-left: auto;
+}
+.desk summary:after {
+  content: "+";
+  color: var(--dim);
+  font-size: 17px;
+}
+.desk details[open] > summary {
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.desk details[open] > summary:after {
+  content: "−";
+}
+.desk details .row {
+  font-size: 14px;
+}
+.desk .entry b {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+}
+.desk .entry h3 {
+  margin: 7px 0 14px;
+}
+.desk .note {
+  border-left: 2px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+}
+.desk .note p {
+  white-space: pre-wrap;
+}
+.desk .track {
+  display: block;
+  width: 100%;
+  height: 4px;
+  background: var(--rule);
+  margin: 7px 0 13px;
+}
+.desk .track i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.desk .portraitGraph {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 16px;
+  font-size: 13px;
+  margin: 20px 0;
+}
+.portraitGraph svg {
+  width: 100%;
+  min-width: 0;
+}
+.desk .memberTop {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  align-items: center;
+  position: relative;
+  min-height: 230px;
+  margin: -20px 0 14px;
+}
+.memberTop h1 {
+  margin: 12px 0;
+}
+.memberTop p {
+  color: var(--dim);
+  max-width: 60ch;
+}
+.memberTop .portrait-art {
+  position: absolute;
+  right: 0;
+  width: 41%;
+  height: 100%;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 22% 78%, transparent);
+}
+.memberTop canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(transparent, #000 10% 75%, transparent);
+}
+.desk .metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 0 30px;
+  border-block: 1px solid var(--rule);
+}
+.desk .metrics > :is(.metric, article) {
+  padding: 20px 14px 20px 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  color: var(--dim);
+  font-size: 12px;
+  background: none;
+  border-radius: 0;
+}
+.desk .metrics .stat {
+  font-size: clamp(32px, 3.3vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+  color: var(--text);
+  font-weight: 600;
+}
+.desk .metrics .metric:hover .stat,
+.desk .signal h3 {
+  color: var(--accent);
+}
+.desk .stat em {
+  font:
+    14px ui-monospace,
+    monospace;
+  color: var(--dim);
+}
+.desk .signal .row {
+  margin-bottom: 8px;
+}
+.desk .signal h3 {
+  margin: 12px 0 4px;
+}
+.desk .signal .hint {
+  margin: 0;
+}
+.desk .filters {
+  margin-bottom: 20px;
+}
+.desk .filters button {
+  padding: 7px 10px;
+  font-weight: 500;
+  font-size: 13px;
+}
+.desk .layout.pulse {
+  grid-template-columns: minmax(0, 1.72fr) minmax(274px, 1fr);
+  gap: 18px;
+}
+.desk .line {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.6fr) minmax(74px, 1fr) 70px 38px;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--rule);
+  padding: 14px 6px;
+  font-size: 14px;
+}
+.desk .line.legend {
+  font-size: 12px;
+  color: var(--dim);
+  border: 0;
+}
+.desk .line .flex {
+  flex-wrap: nowrap;
+  gap: 9px;
+}
+.desk .line:hover,
+.desk .line.picked {
+  background: var(--soft);
+  color: var(--accent);
+}
+.desk .level {
+  font-size: 12px;
+  color: var(--dim);
+}
+.desk .level.l2,
+.desk .low {
+  color: var(--alert);
+}
+.heat,
+.bars,
+.ticks {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  max-width: 175px;
+}
+.heat i,
+.bars i,
+.ticks i {
+  display: block;
+  flex: 1;
+  max-width: 12px;
+  min-width: 2px;
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: calc(0.09 + var(--v) * 0.18);
+}
+.bars {
+  height: 25px;
+  width: 100%;
+}
+.bars i,
+.ticks i {
+  opacity: 0.8;
+  aspect-ratio: auto;
+}
+.energyMark {
+  display: inline-flex;
+  font:
+    13px ui-monospace,
+    monospace;
+  align-items: center;
+  gap: 6px;
+}
+.ticks {
+  height: 22px;
+  width: 28px;
+}
+.desk .person {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 14px;
+}
+.desk .person small {
+  margin-left: auto;
+}
+.desk .avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--accent);
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.desk .case {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr auto;
+  gap: 20px;
+  align-items: center;
+}
+.desk .case a:first-child {
+  font-size: 16px;
+  font-weight: 600;
+}
+.desk .case p {
+  margin-bottom: 4px;
+}
+.desk .advice {
+  padding: 14px 18px;
+  background: var(--soft);
+  border-radius: 8px;
+  margin: 14px 0;
+}
+.desk label {
+  display: block;
+  color: var(--dim);
+  font-size: 13px;
+  margin-top: 14px;
+}
+body[data-team] :is(.desk, dialog) :is(textarea, select, input:not([type="checkbox"])) {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  margin: 7px 0 16px;
+  display: block;
+  background: var(--paper);
+  color: var(--text);
+  font:
+    15px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  resize: vertical;
+}
+body[data-team] .desk textarea {
+  border: 0;
+  background: var(--soft);
+}
+.desk .review {
+  display: inline-block;
+  margin: 0 12px;
+}
+.desk .review button {
+  padding: 9px 0;
+}
+.desk details:not(:first-child) {
+  margin-top: 10px;
+}
+.desk details + details {
+  margin-top: 0 !important;
+}
+body[data-team] dialog {
+  width: min(530px, 95vw);
+  max-height: 90dvh;
+  padding: 25px;
+  border: none;
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--text);
+}
+body[data-team] dialog.reader {
+  width: min(920px, 96vw);
+}
+body[data-team] dialog::backdrop {
+  background: #07071180;
+  backdrop-filter: blur(8px);
+}
+body[data-team] .reader .controls select {
+  max-width: 54%;
+}
+body[data-team] #toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--paper);
+  background: var(--text);
+  padding: 10px 18px;
+  border-radius: 10px;
+  z-index: 120;
+  display: none;
+}
+body[data-team] #toast.on {
+  display: block;
+}
+@media (max-width: 1190px) {
+  .desk .layout.pulse {
+    grid-template-columns: 1fr;
+  }
+  .desk .pulse .queue {
+    max-height: 52vh;
+    overflow: auto;
+  }
+  .desk .layout {
+    grid-template-columns: 1fr 1fr;
+  }
+  .desk .portraitGraph {
+    grid-template-columns: 1fr;
+  }
+  .portraitGraph svg {
+    max-width: 190px;
+    margin: auto;
+  }
+}
+@media (max-width: 970px) {
+  body[data-team] .rail {
+    display: none;
+    box-shadow: 0 4px 45px #0002;
+  }
+  body[data-team].railOpen .rail {
+    display: flex;
+  }
+  .workspace {
+    margin-left: 0;
+  }
+  #showRail {
+    display: block;
+  }
+  .workspace .crumb {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .desk .layout,
+  .desk .case {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .desk .line {
+    grid-template-columns: minmax(120px, 1fr) 63px 32px;
+  }
+  .desk .line > :nth-child(2) {
+    display: none;
+  }
+  .desk .line .avatar {
+    display: none;
+  }
+  .desk .memberTop {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    margin: 0 0 26px;
+  }
+  .memberTop .portrait-art {
+    position: relative;
+    width: 100%;
+    height: 175px;
+    grid-row: 1;
+  }
+  .workspace header {
+    height: 64px;
+    gap: 12px;
+  }
+  .workspace .goMember {
+    font-size: 13px;
+  }
+  .desk .filters {
+    gap: 5px;
+  }
+  .desk .queue {
+    padding: 10px;
+  }
+  .desk {
+    padding-top: 24px;
+  }
+  .desk .case {
+    gap: 8px;
+  }
+  .workspace {
+    padding: 0 14px;
+  }
+  .desk .layout.pulse {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk .line {
+    font-size: 13px;
+  }
+  .workspace .account span:nth-child(2) {
+    display: none;
+  }
+}
+
+.desk .teamPortrait {
+  --copy-size: 15px;
+  --wash: var(--soft);
+}
+.desk .analysis .kicker {
+  font:
+    11px/1.5 ui-monospace,
+    monospace;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.desk .analysisTitle .kicker {
+  display: none;
+}
+.desk .analysisTitle h2 {
+  margin: 3px 0 18px;
+}
+.desk .measures button {
+  display: flex;
+  padding: 7px 0;
+  text-align: left;
+  line-height: 1.3;
+}
+.desk .analysisChart :is(.levels, .poles) button {
+  padding-bottom: 16px;
+}
+.desk .measures button.lit {
+  color: var(--accent);
+}
+.desk .analysis .finding p {
+  min-height: 4.45em;
+}
+.desk .rosterRow {
+  display: grid;
+  grid-template-columns: 1.1fr 1.2fr 0.8fr 115px;
+  align-items: center;
+  gap: 20px;
+  border-top: 1px solid var(--rule);
+  padding: 17px 5px;
+  font-size: 14px;
+}
+.desk .rosterRow .flex {
+  flex-wrap: nowrap;
+}
+.desk .rosterRow:hover {
+  background: var(--soft);
+}
+.desk .rosterRow small {
+  font-size: 12px;
+}
+.desk .detail,
+.desk #history,
+.desk #practice {
+  scroll-margin-top: 24px;
+}
+body[data-team] .desk select,
+body[data-team] .reader select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--dim) 50%),
+    linear-gradient(135deg, var(--dim) 50%, transparent 50%) !important;
+  background-repeat: no-repeat !important;
+  background-size: 5px 5px !important;
+  background-position:
+    right 19px center,
+    right 14px center !important;
+  padding-right: 36px !important;
+  text-overflow: ellipsis;
+}
+@media (min-width: 1191px) {
+  .desk .pulse .detail {
+    position: sticky;
+    top: 16px;
+    max-height: calc(100svh - 32px);
+    overflow: auto;
+  }
+}
+@media (max-width: 840px) {
+  .desk .rosterRow {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    font-size: 13px;
+  }
+  .desk .rosterRow .avatar {
+    display: none;
+  }
+}
+.desk .track.delta {
+  position: relative;
+}
+.desk .track.delta i {
+  position: absolute;
+}
+.desk .track.delta i:first-child {
+  opacity: 0.35;
+}
+.desk .signal .energyHistory {
+  font-size: 13px;
+  color: var(--dim);
+  padding: 7px 0;
+  border: 0;
+}
+.desk .signal .energyHistory .row {
+  margin: 4px 0;
+}
+#shifts {
+  scroll-margin-top: 22px;
+}
+.desk .metrics button.metric {
+  align-items: flex-start;
+}

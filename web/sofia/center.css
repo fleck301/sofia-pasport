@@ -1,0 +1,446 @@
+/* Participant and team share a paper palette and one active portrait. */
+html {
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: #101010;
+  background-color: var(--page-bg);
+}
+body[data-screen] {
+  --surface: #faf9fdf5;
+  --sheet: #fff;
+  --wash: #edeaf4;
+  --ink: #242234;
+  --muted: #625e72;
+  --accent: #6945be;
+  --border: #cecbd9;
+}
+html[data-theme="dark"] body[data-screen] {
+  --surface: #151515f5;
+  --sheet: #1c1c1c;
+  --wash: #292929;
+  --ink: #f1f1f1;
+  --muted: #bcbcbc;
+  --accent: #bc9bff;
+  --border: #414141;
+}
+body[data-screen]:not([data-pane="cover"]) {
+  color: var(--ink);
+  background: radial-gradient(ellipse at 50% 45%, #e9e6f2, #f7f6fb 68%) fixed;
+  min-height: 100dvh;
+}
+html[data-theme="dark"] body[data-screen] {
+  color: var(--ink);
+  background: var(--page-bg);
+}
+html[data-theme="dark"] body.exploring.aurora[data-pane="cover"][data-look="1"] {
+  --paper: var(--page-bg);
+  --type: #f5f5f5;
+  --line: #ffffff30;
+  --signal: #bc9bff;
+  --faint: #bfbfbf;
+  background: var(--page-bg);
+}
+html[data-theme="dark"] body.exploring.aurora .l1 .portrait-art canvas,
+html[data-theme="dark"] body.exploring.aurora .l1 .calibration {
+  filter: none !important;
+}
+body[data-screen] .theme-toggle {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-inline-start: 6px;
+  border: 1px solid var(--border);
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: 50%;
+  font: 21px/1 system-ui;
+  cursor: pointer;
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+}
+body[data-screen] .identity-field {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: min(46vw, 690px);
+  height: min(66vh, 670px);
+  z-index: 0;
+  pointer-events: none;
+}
+body[data-screen] .identity-field .portrait-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: none;
+  background: none;
+  pointer-events: none;
+}
+body[data-pane="cover"] .identity-field {
+  display: none;
+}
+body[data-screen] .companion {
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  padding-block: 18px;
+}
+body[data-screen] .companion-info {
+  position: relative;
+}
+body[data-screen]:not([data-pane="cover"]) main > :not(.identity-field) {
+  position: relative;
+}
+body[data-screen] main {
+  isolation: isolate;
+}
+body[data-screen]:not([data-pane="cover"])
+  :is(article, .metric, #insight, .space, dialog, .chat, .directory, .detail) {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: none;
+}
+body[data-screen]:not([data-pane="cover"]) :is(.title h1, .map-head h1) {
+  font-family: "DIN Condensed", "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  font-size: clamp(38px, 5vw, 76px);
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+body[data-screen]:not([data-pane="cover"])
+  :is(.soft, .switch, .picked, .note, .bubble, .avatar, .case, .advice, .filters button) {
+  background: var(--wash);
+  color: var(--ink);
+}
+body[data-screen]:not([data-pane="cover"]) :is(.primary, .send, .switch .chosen, .filters .active) {
+  background: var(--ink);
+  color: var(--sheet);
+}
+body[data-screen] :is(input:not([type="checkbox"]), select, textarea) {
+  color: var(--ink);
+  background-color: var(--sheet);
+  border-color: var(--border);
+}
+body[data-screen]:not([data-pane="cover"])
+  :is(.hint, small, .ghost, .legend, .companion-info span, .tabs a, .subnav button) {
+  color: var(--muted);
+}
+body[data-screen]:not([data-pane="cover"]) :is(.tabs .current, .subnav .viewing) {
+  color: var(--accent);
+  border-bottom: 2px solid currentColor;
+}
+body[data-screen] .hero {
+  background: var(--wash);
+  color: var(--ink);
+  border-radius: 8px;
+}
+body[data-screen] .hero .orb {
+  display: none;
+}
+body[data-screen] .hero :is(.eyebrow, .tags span) {
+  color: var(--muted);
+}
+body[data-screen] dialog {
+  background: var(--sheet);
+  color: var(--ink);
+  border-color: var(--border);
+}
+html[data-theme="dark"]
+  body[data-screen]
+  :is(
+    .energy,
+    .mine,
+    .prompts button,
+    .track,
+    .review,
+    .routes article,
+    .tabs,
+    .tags span,
+    .work,
+    .route-info,
+    .white,
+    .key,
+    .node,
+    .branch,
+    .compose,
+    .fact,
+    .filters,
+    .controls
+  ) {
+  background-color: var(--sheet);
+  color: var(--ink);
+  border-color: var(--border);
+}
+html[data-theme="dark"] body[data-screen] :is(.tabs, .subnav, nav, .title, .base, .entry) {
+  border-color: var(--border);
+}
+body[data-screen] .identity-field canvas {
+  mask-image: linear-gradient(transparent, #000 8%, #000 81%, transparent);
+}
+@media (min-width: 1001px) {
+  body[data-screen]:not([data-pane="cover"]) :is(.layout, .atlas) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: clamp(95px, 19vw, 315px);
+  }
+  body[data-screen]:not([data-pane="cover"]) :is(.pulse, .atlas) {
+    column-gap: clamp(34px, 8vw, 135px);
+  }
+  body.exploring[data-pane="cover"] .l1 .art-slot {
+    left: 0;
+    right: 0;
+  }
+}
+@media (max-width: 1000px) {
+  body[data-screen]:not([data-pane="cover"]) .identity-field {
+    position: relative;
+    inset: auto;
+    transform: none;
+    margin: 0 auto;
+    width: min(100%, 480px);
+    height: clamp(145px, 25svh, 230px);
+  }
+  body[data-screen] .companion-info {
+    width: 100%;
+    text-align: center;
+  }
+  body[data-screen]:not([data-pane="cover"]) .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.exploring[data-pane="cover"] .l1 .art-slot {
+    left: 0;
+    right: 0;
+  }
+}
+html[data-theme="dark"]
+  body.exploring.aurora[data-pane="cover"][data-look="1"][data-palette="coordinates"] {
+  --paper: var(--page-bg);
+  --type: #f5f5f5;
+  --signal: #bc9bff;
+  --faint: #bfbfbf;
+  background: var(--page-bg);
+}
+html[data-theme="dark"] body[data-screen] .theme-toggle {
+  color: #bc9bff;
+}
+html[data-theme="dark"]
+  body[data-screen]
+  :is(
+    .reading p,
+    .trial-box p,
+    .reading small,
+    .map-caption,
+    .kicker,
+    .key,
+    .tags span,
+    .branch small,
+    .history p,
+    .drivers p,
+    .chart small
+  ) {
+  color: var(--muted);
+}
+html[data-theme="dark"] body[data-screen] .branch.lit {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+html[data-theme="dark"] body[data-screen] .job-node.lit {
+  background: var(--accent);
+  color: var(--paper, #151515);
+}
+html[data-theme="dark"] body[data-screen] .job-node.lit small {
+  color: #30213f;
+}
+@media (min-width: 1001px) {
+  body.exploring[data-pane="cover"] .l1 .art-slot {
+    inset: 1% 0 2%;
+  }
+  body[data-screen]:is(
+      [data-screen="dataset"],
+      [data-screen="analytics"],
+      [data-screen="home"],
+      [data-screen="pulse"]
+    )
+    .title {
+    min-height: 140px;
+    align-items: flex-end;
+  }
+  body[data-screen] .identity-field {
+    width: min(37vw, 600px);
+    height: min(55vh, 550px);
+  }
+}
+@media (max-width: 1000px) {
+  body[data-screen]:not([data-pane="cover"]) main > .identity-field {
+    position: relative;
+    background: transparent;
+    height: clamp(104px, 18svh, 175px);
+    width: 100%;
+  }
+}
+
+html[data-theme="dark"]
+  body[data-screen]:not([data-pane="cover"])
+  :is(.primary, .send, .switch .chosen, .filters .active),
+html[data-theme="dark"]
+  body.exploring.aurora[data-pane="cover"][data-look="1"][data-palette="coordinates"]
+  .scene
+  .action {
+  background: #bc9bff;
+  color: #21142f;
+}
+html[data-theme="dark"] body[data-screen] :is(.level.l1, .level.l2, .level.l3) {
+  color: var(--accent);
+}
+html[data-theme="dark"] body[data-screen] :focus-visible {
+  outline-color: var(--accent);
+}
+html[data-theme="dark"] .exploring[data-pane="cover"][data-look="3"] {
+  --signal: #bc9bff;
+  --paper: #0b0b0b;
+}
+
+/* The canvas fades vertically; feather the host horizontally as well. */
+body[data-screen] .identity-field .portrait-art,
+body.exploring[data-pane="cover"] .l1 .portrait-art {
+  background: transparent;
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.map-scroll {
+  overflow: auto;
+  max-width: 100%;
+}
+.map-zoom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.map-zoom input {
+  width: 110px;
+  accent-color: var(--accent);
+}
+body[data-pane="map"] .atlas > .space {
+  background: transparent;
+  min-width: 0;
+}
+body[data-pane="map"] #insight {
+  background: color-mix(in srgb, var(--sheet) 88%, transparent);
+  border-radius: 12px;
+}
+
+.direction-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  border-inline-start: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--sheet) 72%, transparent);
+}
+.direction-note small {
+  color: var(--accent);
+}
+.direction-note h2,
+.direction-note p {
+  margin: 0.35rem 0;
+}
+@media (max-width: 650px) {
+  .direction-note {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+.discovery {
+  margin: 1.25rem 0 2rem;
+  padding: clamp(14px, 3vw, 40px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--sheet) 65%, transparent);
+}
+.discovery header,
+.discovery-detail {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.discovery h2 {
+  margin: 0.35em 0;
+}
+.discovery small,
+.discovery cite {
+  color: var(--accent);
+}
+.discovery-scroll {
+  overflow: auto;
+  margin: 1.3rem 0;
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.discovery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(130px, 1fr));
+  gap: clamp(8px, 2vw, 24px);
+  padding: 14px;
+  min-width: 640px;
+}
+.discovery-cell {
+  display: grid;
+  text-align: left;
+  gap: 0.4em;
+  padding: 1rem;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--sheet) 90%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.discovery-cell:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--accent);
+}
+.discovery-detail > div {
+  flex: 1;
+  min-width: 0;
+}
+.discovery-detail blockquote {
+  margin: 12px 0;
+  border-left: 2px solid var(--accent);
+  padding-left: 12px;
+}
+.discovery cite {
+  display: block;
+  font-size: 0.8rem;
+}
+.discovery-detail details {
+  margin: 1rem 0;
+}
+@media (max-width: 700px) {
+  .discovery header,
+  .discovery-detail {
+    display: grid;
+    gap: 12px;
+  }
+}
+.atlas-switch {
+  display: flex;
+  gap: 8px;
+  margin: 1rem 0;
+}
+[data-part="map"]:not([data-layer="explore"]) .discovery,
+[data-part="map"][data-layer="explore"] .atlas-report {
+  display: none;
+}
+body[data-screen] [data-part="map"]:not([data-layer="explore"]) .atlas-switch [data-val="report"],
+body[data-screen] [data-part="map"][data-layer="explore"] .atlas-switch [data-val="explore"] {
+  color: var(--accent);
+  box-shadow: inset 0 -2px var(--accent);
+}

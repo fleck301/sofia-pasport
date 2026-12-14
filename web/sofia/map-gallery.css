@@ -1,0 +1,268 @@
+body.gallery main {
+  grid-template-columns: minmax(0, 1fr) minmax(265px, 25%);
+  gap: 3.4vw;
+  min-height: 0;
+  align-items: center;
+}
+.gallery #axis {
+  display: none;
+}
+.gallery #left {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: normal;
+}
+.gallery #right {
+  padding: 12px 0;
+  max-height: calc(100svh - 166px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.gallery #right h2 {
+  font-size: clamp(23px, 2vw, 40px);
+}
+.gallery #right .score {
+  font:
+    500 22px ui-monospace,
+    monospace;
+  letter-spacing: -0.05em;
+  margin-bottom: 16px;
+}
+.gallery #right .score:after {
+  content: " совпадения";
+  color: var(--dim);
+  font: 13px system-ui;
+  letter-spacing: 0;
+}
+.gallery #art {
+  inset: 15% 33% 16% 0;
+  height: 69%;
+  opacity: 0.82;
+}
+.gallery footer {
+  min-height: 44px;
+}
+.map-head,
+.map-switch,
+.map-head > div,
+.map-tail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.map-head,
+.map-tail {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.map-head {
+  padding: 18px 0 12px;
+}
+.map-head h1#concept {
+  font-size: clamp(24px, 2.3vw, 43px);
+  margin: 0;
+}
+.map-head select {
+  max-width: 180px;
+  font-size: 13px;
+  padding: 5px 0;
+}
+.map-head .primary {
+  padding: 10px 14px;
+}
+#plot {
+  position: relative;
+  isolation: isolate;
+  height: clamp(436px, calc(100svh - 345px), 850px);
+  container-type: inline-size;
+}
+#plot canvas {
+  position: absolute;
+  inset: 0;
+  mask: none;
+  z-index: -1;
+}
+#plot button,
+#plot .source {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font: 500 clamp(12px, 1.68cqw, 17px) / 1.2 system-ui;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+#plot button {
+  width: var(--size, 25%);
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition:
+    background 0.2s,
+    border 0.2s;
+  background: color-mix(in srgb, var(--paper) 81%, transparent);
+  text-align: center;
+}
+#plot button b {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--accent);
+  font:
+    500 0.88em ui-monospace,
+    monospace;
+}
+#plot button:hover,
+#plot button.chosen {
+  border-color: var(--accent);
+  background: var(--glass);
+  color: var(--accent);
+  box-shadow: 0 5px 30px var(--wash);
+}
+#plot .source {
+  max-width: 24%;
+  text-align: center;
+  pointer-events: none;
+  font: 500 clamp(11px, 1.5cqw, 15px) / 1.3 system-ui;
+  color: var(--dim);
+  padding: 5px 7px;
+  background: var(--glass);
+  border-radius: 6px;
+}
+#plot .source.major {
+  font-weight: 650;
+  color: var(--text);
+  font-size: clamp(16px, 2.3cqw, 28px);
+  letter-spacing: -0.045em;
+}
+.map-tail {
+  font-size: 13px;
+  color: var(--dim);
+  min-height: 44px;
+}
+.map-tail span {
+  max-width: 70%;
+}
+.map-switch {
+  border-top: 1px solid var(--rule);
+  padding: 12px 0;
+  justify-content: space-between;
+  margin: 5px 0;
+}
+.map-switch button {
+  padding: 8px 9px;
+  font:
+    13px ui-monospace,
+    monospace;
+  border-radius: 6px;
+  color: var(--dim);
+}
+.map-switch button[aria-current="true"] {
+  background: var(--accent);
+  color: var(--paper);
+}
+.map-switch button:hover {
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.map-switch button:first-child,
+.map-switch button:last-child {
+  font-size: 20px;
+}
+.gallery[data-look="4"] #plot button,
+.gallery[data-look="6"] #plot button,
+.gallery[data-look="8"] #plot button {
+  text-align: left;
+}
+.gallery[data-look="4"] #plot button b,
+.gallery[data-look="6"] #plot button b,
+.gallery[data-look="8"] #plot button b {
+  display: block;
+  margin: 4px 0 0;
+}
+.gallery[data-look="10"] #plot button.chosen {
+  font-size: clamp(18px, 3.4cqw, 44px);
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.gallery[data-look="10"] #plot button.chosen b {
+  display: block;
+  margin-top: 12px;
+  font-size: 15px;
+}
+@media (max-width: 950px) {
+  body.gallery main {
+    display: block;
+  }
+  .gallery #right {
+    max-height: none;
+    border-top: 1px solid var(--rule);
+  }
+  .gallery #art {
+    top: 100px;
+    left: 0;
+    width: 100%;
+    height: 360px;
+    max-height: 100vw;
+  }
+  .gallery #plot {
+    height: 440px;
+  }
+  .gallery .map-switch {
+    gap: 0;
+  }
+  .gallery .map-switch button {
+    padding: 7px 3px;
+    font-size: 12px;
+  }
+  .gallery #plot button {
+    font-size: clamp(11px, 2.3cqw, 14px);
+    padding: 5px 3px;
+  }
+  .gallery #plot .source {
+    font-size: 11px;
+    padding: 2px;
+  }
+  .gallery .map-head {
+    gap: 6px;
+  }
+  .gallery .map-tail span {
+    max-width: 100%;
+  }
+  .gallery .map-head select {
+    max-width: 145px;
+  }
+  .gallery .map-head .primary {
+    padding: 7px 10px;
+  }
+  .gallery .map-tail {
+    padding: 6px 0;
+  }
+}
+.gallery #plot #art {
+  inset: 0;
+  align-self: auto;
+  max-height: none;
+  height: 100%;
+  width: 100%;
+  opacity: 0.88;
+  mask-image: linear-gradient(90deg, transparent 9%, black 33% 67%, transparent 91%);
+}
+#plot #art canvas {
+  mask-image: linear-gradient(transparent, #000 12%, #000 75%, transparent);
+}
+.gallery[data-look="6"] #plot .source {
+  max-width: 21%;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .gallery[data-look="6"] #plot .source {
+    font-size: 10px;
+  }
+  .gallery[data-look="3"] #plot .source.major {
+    max-width: 16%;
+    overflow-wrap: anywhere;
+  }
+  .gallery #plot .source {
+    overflow-wrap: anywhere;
+  }
+}

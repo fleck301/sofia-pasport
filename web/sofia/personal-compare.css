@@ -1,0 +1,178 @@
+/* Keep the full comparison in normal page flow. Both tabs share the same space. */
+body.paired[data-neural="1"] #right {
+  overflow-anchor: none;
+  overflow: visible;
+  max-height: none;
+  align-self: stretch;
+  padding-right: 0;
+}
+@media (min-width: 791px) {
+  .pcPages {
+    display: grid;
+  }
+  .pcPages > .pcPage {
+    grid-area: 1/1;
+    min-width: 0;
+  }
+  .pcPages > .pcPage[hidden] {
+    display: block;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .pc .pcAxis {
+    margin-top: 6px;
+    padding-top: 5px;
+  }
+  .pc .pcMeasure {
+    line-height: 16px;
+  }
+  .pc .pcMeasure:first-child {
+    margin-top: 2px;
+  }
+  .pc .pcNames {
+    padding-top: 0;
+  }
+  .pc .pcTabs {
+    margin: 3px 0 6px;
+  }
+  .pc .pcTabs button {
+    padding: 7px 0;
+  }
+  #right .pc .primary {
+    margin-top: 12px;
+  }
+}
+.pc {
+  font-size: clamp(14px, 1.05vw, 17px);
+  line-height: 1.46;
+  container-type: inline-size;
+  padding: 8px 7px 8px 0;
+}
+.pc .pairHead h2 {
+  font-size: clamp(25px, 2.1vw, 38px);
+  margin: 0 auto 0 0;
+}
+.pcTabs,
+.pcEnds {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.pcTabs {
+  margin: 10px 0 8px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+  color: var(--dim);
+  gap: clamp(10px, 6cqw, 26px);
+}
+.pcTabs button {
+  padding: 10px 0;
+}
+.pcTabs [aria-pressed="true"] {
+  color: var(--accent);
+  box-shadow: 0 1px var(--accent);
+}
+.pc details {
+  border-bottom: 1px solid var(--rule);
+  margin: 0;
+  padding: 0;
+}
+.pc details summary {
+  display: flex;
+  list-style: none;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  gap: 5px;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text);
+}
+.pc summary::-webkit-details-marker {
+  display: none;
+}
+.pc summary:after {
+  content: "+";
+  color: var(--dim);
+  font: 18px/1 monospace;
+}
+.pc details[open] summary:after {
+  content: "−";
+}
+.pc details summary:hover,
+.pc details[open] summary {
+  color: var(--accent);
+}
+.pcAnswer {
+  padding: 0 0 15px;
+  color: var(--text);
+}
+.pcName {
+  color: var(--pair-first);
+  font-weight: 600;
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;
+}
+.pcName b {
+  margin-right: 8px;
+  font: 12px monospace;
+}
+.pcAnswer + .pcAnswer .pcName,
+.pcNames .pcName:nth-child(2) {
+  color: var(--partner-ink);
+}
+
+.pcNames {
+  padding-top: 8px;
+}
+.pcNames .pcName b {
+  display: inline-block;
+  width: 18px;
+}
+.pc .primary {
+  margin-top: 20px;
+}
+.pcAxis {
+  border-top: 1px solid var(--rule);
+  margin-top: 12px;
+  padding-top: 10px;
+}
+.pc small {
+  font-size: 12px;
+}
+.pcAxis {
+  font-weight: 500;
+}
+.pcMeasure {
+  display: grid;
+  grid-template-columns: 24px 1fr 40px;
+  align-items: center;
+  gap: 10px;
+  color: var(--dim);
+  font: 12px/19px monospace;
+}
+.pcMeasure:first-child {
+  color: var(--pair-first);
+  margin-top: 6px;
+}
+.pcMeasure:nth-child(2) {
+  color: var(--partner-ink);
+}
+.pcMeasure b {
+  text-align: right;
+  font-weight: 500;
+}
+.pcMeasure i {
+  background: var(--rule);
+  height: 3px;
+}
+.pcMeasure i:before {
+  content: "";
+  display: block;
+  height: 100%;
+  width: calc(var(--level) * 100% / 10);
+  background: currentColor;
+}
+.pcNames .pcName:last-child {
+  color: var(--dim);
+}

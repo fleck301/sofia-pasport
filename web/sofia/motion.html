@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sofia Pasport · Личный кабинет</title>
+  <link rel="stylesheet" href="live.css" />
+  <link rel="stylesheet" href="motion.css?v=104" />
+  <link rel="stylesheet" href="map-gallery.css?v=2" />
+  <link rel="stylesheet" href="trees.css?v=1" />
+  <link rel="stylesheet" href="growth.css?v=2" />
+  <link rel="stylesheet" href="concepts.css?v=1" />
+  <link rel="stylesheet" href="forest.css?v=111" />
+  <link rel="stylesheet" href="routes.css" />
+  <link rel="stylesheet" href="pair.css?v=14" />
+  <link rel="stylesheet" href="portrait-analysis.css?v=5" />
+  <link rel="stylesheet" href="memory.css?v=7" />
+  <link rel="stylesheet" href="dialogues.css?v=3" />
+  <link rel="stylesheet" href="advice.css?v=3" />
+  <link rel="stylesheet" href="switcher.css?v=1" />
+  <body data-unified>
+    <header>
+      <a class="logo" href="#passport"><img src="/sofia/mark.svg" alt="" />Sofia Pasport</a>
+      <nav>
+        <a href="#passport">Паспорт</a><a href="#about">Обо мне</a><a href="#map">Карта профессий</a
+        ><a href="#tips">Советы</a><a href="#chat">✦ Чат с Sofia</a>
+      </nav>
+      <div class="controls">
+        <button id="theme" aria-label="Сменить тему">◐</button>
+        <div id="accountSlot"></div>
+        <select hidden id="person" aria-label="Участник">
+          <option value="3">Полина</option>
+          <option value="2">Михаил</option>
+        </select>
+      </div>
+    </header>
+    <main>
+      <div id="art" data-mode="3" data-inverse="3" data-feedback="save"><canvas></canvas></div>
+      <section id="left"></section>
+      <div id="axis">
+        <canvas id="tree" hidden></canvas>
+        <div id="surface"></div>
+        <div id="gesture"></div>
+      </div>
+      <section id="right" aria-live="polite"></section>
+    </main>
+    <footer>
+      <span id="who"></span><span id="status" role="status"></span><a id="team">Команда ↗</a>
+    </footer>
+    <dialog>
+      <form method="dialog"><button aria-label="Закрыть">×</button></form>
+      <article id="editor"></article>
+    </dialog>
+    <script type="module" src="live.js?v=148"></script>
+  </body>
+</html>

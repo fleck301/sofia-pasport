@@ -1,0 +1,331 @@
+.unread {
+  display: inline-grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--paper);
+  font:
+    600 11px/1 ui-monospace,
+    monospace;
+  border-radius: 20px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+body[data-view="tips"] #left,
+body[data-view="tips"] #right {
+  padding-block: 26px;
+  min-width: 0;
+}
+body[data-view="tips"] #left {
+  z-index: 2;
+}
+body[data-view="tips"] #right {
+  padding-left: 8px;
+}
+body[data-view="tips"] #right p {
+  max-height: none;
+  overflow: visible;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.adviceTabs {
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  color: var(--dim);
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+}
+.adviceTabs button {
+  padding: 10px 0 12px;
+}
+.adviceTabs [aria-pressed="true"] {
+  color: var(--accent);
+  box-shadow: 0 1px var(--accent);
+}
+.planChoice {
+  border: 0;
+  margin: 18px 0;
+}
+.planChoice .roleTrigger {
+  display: grid;
+  grid-template-columns: 1fr 24px;
+  gap: 7px;
+  padding: 10px 0 14px;
+}
+.planChoice .roleTrigger span {
+  grid-column: 1/-1;
+  text-transform: uppercase;
+  font:
+    12px ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.planChoice .roleTrigger strong {
+  white-space: normal;
+  font-size: clamp(18px, 1.55vw, 25px);
+  line-height: 1.17;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+.planChoice .roleTrigger svg {
+  justify-self: center;
+  margin: 0;
+}
+.planChoice .roleMenu {
+  bottom: auto;
+  top: 100%;
+  max-height: min(260px, 38svh);
+}
+.planChoice .roleMenu [role="option"]:first-child {
+  margin: 0;
+}
+.planChoice .roleMenu [role="option"]:first-child:not([aria-selected="true"]) {
+  color: inherit;
+}
+.planSteps [aria-pressed="true"] {
+  color: var(--accent);
+}
+#refreshPlan {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+}
+.planDetail h2,
+#right:has(#mentorLog) h2 {
+  line-height: 1.08;
+  margin: 14px 0 23px;
+  text-wrap: balance;
+}
+.planDetail p {
+  font-size: clamp(15px, 1.12vw, 18px);
+  margin-bottom: 24px;
+}
+.planDetail .outcome {
+  max-height: 23svh !important;
+  overflow: auto !important;
+}
+.planDetail p.muted {
+  font-size: 13px;
+}
+.planProgress {
+  display: flex;
+  gap: 5px;
+  margin: 26px 0 18px;
+}
+.planProgress i {
+  height: 3px;
+  flex: 1;
+  background: var(--rule);
+}
+.planProgress .filled {
+  background: var(--accent);
+}
+.planDetail .planActions {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 20px;
+}
+#mentorNotes {
+  margin-top: 26px;
+  max-height: 51svh;
+  overflow: auto;
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+}
+#mentorNotes article {
+  padding: 17px 0;
+}
+#mentorNotes article + article {
+  border-top: 1px solid var(--rule);
+}
+#mentorNotes strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 15px;
+}
+#mentorNotes p {
+  margin: 8px 0 12px;
+  white-space: pre-wrap;
+}
+#mentorNotes .link {
+  font-size: 14px;
+}
+@media (max-width: 790px) {
+  body[data-view="tips"] #right:empty {
+    display: none;
+  }
+  #mentorNotes {
+    max-height: none;
+  }
+}
+#mentorLog {
+  max-height: 39svh;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+#mentorLog article {
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+#mentorLog small,
+#mentorLog a,
+.replyOptions [aria-pressed="true"] {
+  color: var(--accent);
+}
+#mentorLog strong {
+  display: block;
+  font-size: 14px;
+  margin: 6px 0;
+}
+#right #mentorLog p {
+  margin: 5px 0 12px;
+  font-size: 15px;
+  max-height: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#mentorLog blockquote {
+  margin: 8px 0;
+  border-left: 2px solid var(--accent);
+  padding-left: 10px;
+  color: var(--dim);
+  font-size: 14px;
+}
+.replyOptions {
+  display: flex;
+  gap: 8px 15px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--dim);
+}
+.attachment {
+  margin-top: 8px;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.attachment button {
+  color: var(--accent);
+}
+.openPlan {
+  display: block;
+  margin: 8px 0 14px;
+  color: var(--accent);
+  font-size: 14px;
+}
+@media (min-width: 791px) {
+  body[data-view="tips"] #left {
+    align-self: start;
+    margin-top: clamp(28px, 9svh, 126px);
+  }
+}
+@media (max-width: 790px) {
+  body[data-view="tips"] #surface {
+    touch-action: pan-y;
+  }
+  body[data-view="tips"] #left,
+  body[data-view="tips"] #right {
+    padding: 0;
+    margin-top: 18px;
+  }
+  .planChoice {
+    margin: 10px 0;
+  }
+  .planDetail h2 {
+    margin: 10px 0 14px;
+  }
+  .planDetail p {
+    margin-bottom: 16px;
+  }
+  #mentorLog {
+    max-height: 46svh;
+  }
+  body[data-view="tips"] footer {
+    position: static;
+  }
+}
+
+.mentorChoice.planChoice {
+  margin: 0 0 8px;
+}
+.mentorChoice .roleTrigger {
+  display: flex;
+  padding: 4px 0 12px;
+  gap: 10px;
+}
+.mentorChoice .roleTrigger span {
+  display: none;
+}
+.mentorChoice .roleTrigger strong {
+  font-size: 15px;
+  letter-spacing: normal;
+  font-weight: 500;
+}
+.mentorChoice .roleTrigger svg {
+  margin-left: auto;
+}
+.mentorChoice .roleMenu {
+  z-index: 5;
+}
+#mentorLog:empty {
+  display: none;
+}
+
+nav :is([href="#tips"], [href="#chat"]) {
+  position: relative;
+}
+nav .unread {
+  position: absolute;
+  top: 0;
+  right: -15px;
+  font-size: 10px;
+  min-width: 14px;
+  height: 14px;
+  margin: 0;
+  padding: 0 3px;
+}
+@media (max-width: 790px) {
+  nav .unread {
+    top: 0;
+    right: -9px;
+    min-width: 12px;
+    height: 12px;
+    font-size: 9px;
+  }
+}
+.attachment {
+  align-items: baseline;
+}
+.attachment details {
+  min-width: 0;
+}
+.attachment summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.attachment blockquote {
+  margin: 9px 0;
+  max-height: 16svh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--dim);
+}
+.attachment button {
+  flex: none;
+}
+.mentorChoice .roleTrigger:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.mentorChoice .roleTrigger:disabled svg {
+  visibility: hidden;
+}

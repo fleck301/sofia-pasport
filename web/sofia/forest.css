@@ -1,0 +1,293 @@
+.forestBar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-bottom: 1px solid var(--rule);
+  padding: 8px 0;
+  gap: 2px;
+}
+.forestBar button {
+  font-size: 14px;
+  padding: 8px 10px;
+  border-radius: 5px;
+  color: var(--dim);
+}
+.forestBar button:hover,
+.forestBar [aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--wash);
+}
+.forestBar b {
+  display: inline-block;
+  font: 12px monospace;
+  margin-right: 10px;
+  color: var(--accent);
+}
+body[data-forest] #art {
+  display: none;
+}
+body[data-forest] main {
+  padding-block: 16px;
+  min-height: calc(100svh - 245px);
+}
+body[data-forest] #axis {
+  min-height: 660px;
+}
+body[data-forest] #axis :is(#surface, #tree) {
+  height: calc(100% - 56px);
+}
+body[data-forest] #surface {
+  cursor: grab;
+}
+body[data-forest] .careers button {
+  transition:
+    opacity 0.25s,
+    color 0.25s;
+}
+body[data-forest] .careers .kin {
+  color: var(--accent);
+  background: linear-gradient(90deg, transparent, var(--wash));
+}
+body[data-forest] .careers .lead {
+  color: var(--accent);
+  background: linear-gradient(
+    90deg,
+    var(--wash),
+    color-mix(in srgb, var(--accent) 27%, transparent)
+  );
+  font-weight: 700;
+}
+body[data-forest] .careers .quiet {
+  opacity: 0.66;
+  background: none;
+}
+.forestNote {
+  position: absolute;
+  left: 5%;
+  right: 4%;
+  top: 3%;
+  pointer-events: none;
+}
+.forestNote strong {
+  display: block;
+  color: var(--accent);
+  font: 12px monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.forestNote span {
+  font-size: 13px;
+  color: var(--dim);
+  display: block;
+  max-width: 410px;
+  margin-top: 6px;
+}
+.forestNote input {
+  pointer-events: auto;
+  width: 58%;
+  accent-color: var(--accent);
+}
+body[data-forest] #gesture a {
+  margin-left: auto;
+  font-size: 12px;
+}
+body[data-forest] #gesture {
+  justify-content: flex-start;
+}
+@media (max-width: 1000px) {
+  .forestBar button {
+    font-size: 12px;
+    padding: 7px 3px;
+  }
+  .forestBar b {
+    margin-right: 4px;
+  }
+}
+@media (max-width: 790px) {
+  .forestBar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  body[data-forest] #axis {
+    margin: 0;
+    min-height: 560px;
+  }
+  body[data-forest] #surface {
+    touch-action: pan-y;
+  }
+  body[data-forest] footer {
+    position: static;
+  }
+  body[data-forest] #right:before {
+    display: none;
+  }
+  .forestNote {
+    left: 1%;
+    top: 0;
+  }
+}
+@media (min-width: 791px) {
+  body[data-forest] #left {
+    padding-bottom: 60px;
+  }
+}
+@media (max-width: 790px) {
+  body[data-forest] #axis {
+    margin-top: 18px;
+  }
+  .forestNote strong {
+    font-size: 11px;
+  }
+}
+body[data-neural] .forestBar a {
+  font-size: 13px;
+  align-self: center;
+  padding-left: 10px;
+  color: var(--dim);
+}
+body[data-neural] .forestBar a:hover {
+  color: var(--accent);
+}
+body[data-neural] #axis .neuralDepth {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(100% - 56px);
+  mask-image: none;
+  pointer-events: none;
+}
+body[data-neural] .forestNote span:empty {
+  display: none;
+}
+body[data-neural] #right h2 {
+  animation: roleReveal 0.48s ease-out;
+}
+body:is([data-neural="3"], [data-neural="6"], [data-neural="9"]) #right h2:after {
+  transform-origin: left;
+  animation: underlineFlow 0.7s 0.35s both;
+}
+@keyframes roleReveal {
+  from {
+    opacity: 0.3;
+    transform: translateY(5px);
+  }
+}
+@keyframes underlineFlow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 790px) {
+  body[data-neural] .forestBar a {
+    font-size: 12px;
+    padding-left: 3px;
+  }
+}
+
+body[data-neural="1"] #left .scroll.careers {
+  max-height: none;
+  overflow: visible;
+  margin: 0;
+}
+body[data-neural="1"] #axis {
+  margin: 0;
+  height: auto;
+  align-self: stretch;
+}
+body[data-neural="1"] #left {
+  padding-bottom: 56px;
+}
+body[data-neural="1"] .careers .item {
+  animation: none;
+  padding-left: 6px;
+}
+body[data-neural="1"] .careers .item:hover {
+  opacity: 1;
+}
+body[data-neural="1"] #gesture {
+  display: none;
+}
+body[data-neural="1"] #axis #surface {
+  cursor: default;
+  touch-action: auto;
+}
+@media (max-width: 790px) {
+  body[data-neural="1"] main {
+    display: grid;
+    grid-template-columns: 58% 42%;
+    align-items: stretch;
+  }
+  body[data-neural="1"] #left {
+    min-width: 0;
+    order: 0;
+  }
+  body[data-neural="1"] #axis {
+    min-width: 0;
+    order: 0;
+  }
+  body[data-neural="1"] #right {
+    grid-column: 1/-1;
+  }
+  body[data-neural="1"] .forestNote {
+    left: 7%;
+    top: 20px;
+    overflow-wrap: anywhere;
+  }
+  body[data-neural="1"] .careers button.item {
+    font-size: 12px;
+    gap: 5px;
+    padding: 10px 5px;
+  }
+  body[data-neural="1"] .careers .item span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  body[data-neural="1"] .careers .item strong {
+    font-size: 12px;
+  }
+}
+/* Keep row geometry stable while the text changes colour. */
+body[data-neural="1"] #left .careers .item {
+  background: none;
+  font-weight: 400;
+  opacity: 1;
+  color: var(--dim);
+  transition: color 0.36s;
+}
+body[data-neural="1"] #left .careers .item.kin {
+  color: color-mix(in srgb, var(--accent) 55%, var(--text));
+}
+body[data-neural="1"] #left .careers .item:is(.lead, :hover, :focus-visible) {
+  color: var(--accent);
+}
+body[data-neural="1"] #left .careers .item strong {
+  font-weight: 400;
+  color: inherit;
+}
+body[data-neural="1"] #right h2 {
+  animation: none;
+}
+@media (min-width: 791px) {
+  /* The comparison can grow into the second row without resizing the particle field. */
+  body[data-neural="1"] main {
+    grid-template-rows: max-content 1fr;
+    min-height: 0;
+    padding-block: 10px;
+  }
+  body[data-neural="1"] #axis {
+    min-height: max(660px, calc(100svh - 144px));
+  }
+  body[data-neural="1"] footer {
+    min-height: 44px;
+  }
+  body[data-neural="1"] #right {
+    grid-column: 3;
+    grid-row: 1/3;
+    max-height: max(650px, calc(100svh - 192px));
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-neural="1"] #left .careers .item {
+    transition: none;
+  }
+}

@@ -1,0 +1,146 @@
+.account,
+#accounts button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  background: none;
+  font:
+    500 14px/1.35 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+}
+.account:hover,
+.account[aria-expanded="true"],
+#accounts button[aria-current="true"] {
+  color: var(--accent);
+}
+.account[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  font:
+    500 12px ui-monospace,
+    monospace;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  border-radius: 50%;
+}
+#accounts {
+  position: fixed;
+  z-index: 500;
+  width: min(326px, 100vw - 24px);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 12px 48px #0002;
+  border: 1px solid var(--rule);
+  padding: 10px 12px;
+  border-radius: 16px;
+  color: var(--text);
+}
+#accounts input {
+  width: 100%;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--rule);
+  font: inherit;
+  font-size: 15px;
+  padding: 10px 6px;
+  outline: none;
+  margin: 0 0 6px;
+}
+#accounts input:focus {
+  border-color: var(--accent);
+}
+.accountList {
+  max-height: min(48dvh, 369px);
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+#accounts button {
+  width: 100%;
+  padding: 7px;
+  border-radius: 8px;
+}
+#accounts button:hover,
+#accounts button:focus-visible {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+#accounts small {
+  margin-left: auto;
+  font:
+    12px ui-monospace,
+    monospace;
+  color: inherit;
+}
+#accounts p {
+  font-size: 14px;
+  padding: 8px;
+}
+@media (max-width: 480px) {
+  .account span:nth-child(2) {
+    display: none;
+  }
+  .account {
+    gap: 5px;
+  }
+}
+[data-view="about"] .shareEnergy {
+  margin-top: 15px;
+  color: var(--dim);
+  font-size: 13px;
+}
+.shareEnergy summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+.shareEnergy form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.shareEnergy label {
+  position: relative;
+}
+.shareEnergy input {
+  position: absolute;
+  opacity: 0;
+}
+.shareEnergy label span {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  color: var(--text);
+  width: 32px;
+  height: 32px;
+}
+.shareEnergy input:checked + span {
+  background: var(--accent);
+  color: var(--paper);
+}
+.shareEnergy input:focus-visible + span {
+  outline: 2px solid var(--accent);
+}
+.shareEnergy small {
+  display: block;
+  margin: 8px 0;
+}
+.shareEnergy button {
+  color: var(--accent);
+  padding: 5px;
+}

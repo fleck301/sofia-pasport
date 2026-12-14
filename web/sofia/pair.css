@@ -1,0 +1,142 @@
+body {
+  --pair-first: #ff5959;
+  --partner: #ffb8c5;
+  --partner-ink: var(--partner);
+}
+body.light {
+  --pair-first: #ce2828;
+  --partner: #790d32;
+}
+body.picking #left .careers .item.lead {
+  color: var(--pair-first);
+}
+body.picking #left .careers .item:not(.lead):is(:hover, :focus-visible),
+body.picking #left .careers .item.partner,
+body.picking:not(.paired) .forestNote strong {
+  color: var(--partner-ink);
+}
+body.picking .forestNote strong {
+  color: var(--dim);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+}
+body.paired #right {
+  padding-right: 6px;
+  min-width: 0;
+}
+.pairPanel {
+  --second: var(--partner);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.pairHead {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.pairHead h2 {
+  margin: 0 auto 0 0;
+  padding: 0 !important;
+  font-size: clamp(24px, 2vw, 34px);
+}
+.pairHead h2:after {
+  display: none;
+}
+.pairHead button {
+  color: var(--dim);
+  font-size: 21px;
+  min-width: 28px;
+  text-align: center;
+}
+.pairHead button:hover {
+  color: var(--accent);
+}
+.pairRole {
+  --ink: var(--pair-first);
+  margin: 16px 0;
+}
+.pairRole + .pairRole {
+  --ink: var(--partner-ink);
+}
+.pairRole h3 {
+  color: var(--ink);
+  font-size: clamp(16px, 1.25vw, 22px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+body.paired #right .pairPanel p {
+  font-size: 14px;
+  margin: 6px 0 12px;
+}
+.pairFacts {
+  border-top: 1px solid var(--rule);
+  padding: 14px 0;
+}
+.pairFacts .kicker {
+  color: var(--dim);
+}
+.pairOutput {
+  border-left: 2px solid var(--pair-first);
+  padding-left: 9px;
+  margin-top: 7px;
+}
+.pairOutput + .pairOutput {
+  border-color: var(--second);
+}
+@media (max-width: 790px) {
+  body.paired #right {
+    padding: 14px 0;
+  }
+  .pairPanel .primary {
+    width: 100%;
+    text-align: center;
+  }
+}
+.pairOutput:only-of-type {
+  border: 0;
+  padding: 0;
+}
+.pairFacts .pairOutput:only-child {
+  border: 0;
+}
+.pairFacts .kicker + .pairOutput:last-child {
+  border: 0;
+  padding: 0;
+}
+body:not([data-view="passport"]) .profileMenu {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+body:not([data-view="passport"]) .profileMenu:before {
+  content: "Профиль ⌄";
+}
+body:not([data-view="passport"]) .profileMenu:focus-within {
+  outline: 2px solid var(--accent);
+}
+body:not([data-view="passport"]) #person {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.pairHead button svg {
+  vertical-align: middle;
+}
+@media (max-width: 790px) {
+  body.picking[data-neural="1"] .forestNote {
+    top: 12px;
+  }
+  body.picking[data-neural="1"] .forestNote strong {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+}

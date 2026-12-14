@@ -1,0 +1,206 @@
+body[data-routes] #art {
+  display: none;
+}
+body[data-routes] .forestBar a {
+  align-self: center;
+  color: var(--dim);
+  font-size: 13px;
+  padding: 0 10px;
+}
+body[data-routes] .forestBar a:hover {
+  color: var(--accent);
+}
+body[data-routes] #axis {
+  min-height: 670px;
+}
+body[data-routes] #axis :is(#surface, #tree) {
+  height: calc(100% - 58px);
+}
+body[data-routes] .careers .active {
+  animation: none;
+}
+body[data-routes] .careers .item small {
+  font: 11px monospace;
+  white-space: nowrap;
+  color: var(--accent);
+}
+body[data-routes] #gesture {
+  gap: 4px;
+}
+body[data-routes] #gesture span {
+  margin-left: auto;
+  text-align: right;
+  font-size: 12px;
+}
+.routeHead {
+  position: absolute;
+  top: 12px;
+  left: 5%;
+  right: 5%;
+  pointer-events: none;
+}
+.routeHead small {
+  display: block;
+  font: 12px/1.45 monospace;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.routeHead p {
+  margin: 7px 0;
+  color: var(--dim);
+  font-size: 13px;
+}
+.routeHead input {
+  pointer-events: auto;
+  width: 100%;
+  accent-color: var(--accent);
+}
+.routeHead .dates {
+  display: flex;
+  justify-content: space-between;
+  font: 11px monospace;
+  color: var(--dim);
+}
+.routeHead .dates button {
+  pointer-events: auto;
+  padding: 5px;
+}
+.routeTabs {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 15px;
+  pointer-events: auto;
+}
+.routeTabs button {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  padding: 8px 1px;
+  border-bottom: 1px solid var(--rule);
+}
+.routeTabs [aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.routeTarget {
+  position: absolute;
+  transform: translateY(-50%);
+  font-size: 14px;
+  line-height: 1.25;
+  padding: 10px 5px 10px 10px;
+  width: 43%;
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+.routeTarget small {
+  display: block;
+  font: 11px monospace;
+  color: var(--dim);
+  margin-bottom: 4px;
+}
+.routeTarget[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.routeTarget:hover,
+.routeOption:hover {
+  color: var(--accent);
+  background: var(--wash);
+}
+.routeOption {
+  display: block;
+  width: 100%;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+  line-height: 1.4;
+  font-size: 15px;
+}
+.routeOption[aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+.routeQuote {
+  margin: 18px 0;
+  padding-left: 13px;
+  border-left: 2px solid var(--accent);
+  font-size: 17px;
+}
+.routeQuote small {
+  display: block;
+  margin-top: 12px;
+}
+.routeSource {
+  margin: 18px 0;
+}
+.routePanel small {
+  display: block;
+  margin: 10px 0;
+}
+.routePanel strong {
+  color: var(--accent);
+}
+.routePanel button.primary {
+  margin: 10px 12px 10px 0;
+}
+.routePanel h3 {
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  margin: 10px 0;
+}
+.routePanel hr {
+  margin: 16px 0;
+}
+.routeLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 15px;
+}
+.routeLegend span {
+  color: var(--dim);
+  font-size: 12px;
+}
+.routeLegend i {
+  display: inline-block;
+  width: 25px;
+  margin-right: 5px;
+  border-top: 2px solid var(--accent);
+  vertical-align: middle;
+}
+.routeLegend span:nth-child(2) i {
+  opacity: 0.6;
+}
+.routeLegend span:nth-child(3) i {
+  border-top-style: dashed;
+}
+.routeLegend span:last-child i {
+  opacity: 0.28;
+}
+@media (max-width: 1000px) {
+  .routeTarget {
+    font-size: 12px;
+  }
+  .routeTabs button {
+    font-size: 11px;
+  }
+}
+@media (max-width: 790px) {
+  body[data-routes] #axis {
+    min-height: 530px;
+  }
+  .routeHead {
+    left: 1%;
+    right: 1%;
+  }
+  body[data-routes] #left .scroll.careers {
+    max-height: 210px;
+  }
+  body[data-routes] #gesture span {
+    max-width: 58%;
+  }
+  body[data-routes] .forestBar a {
+    padding: 0 3px;
+    font-size: 12px;
+  }
+}

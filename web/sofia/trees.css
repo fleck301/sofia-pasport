@@ -1,0 +1,119 @@
+.forest #plot {
+  height: clamp(450px, calc(100svh - 384px), 830px);
+}
+.forest .testAnswer,
+.forest .treeLegend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--dim);
+  padding: 9px 0;
+}
+.forest .testAnswer {
+  border-top: 1px solid var(--rule);
+}
+.forest .testAnswer select {
+  margin-left: 8px;
+  color: var(--accent);
+  max-width: 190px;
+}
+.forest #plot .origin,
+.forest #plot .fork,
+.forest #plot .job {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  line-height: 1.17;
+  letter-spacing: -0.018em;
+}
+.forest #plot .origin {
+  font-weight: 650;
+  font-size: clamp(13px, 2cqw, 21px);
+  color: var(--paper);
+  background: var(--text);
+  padding: 9px 13px;
+  border-radius: 50px;
+  box-shadow: 0 0 0 5px var(--wash);
+}
+.forest #plot .fork {
+  font-weight: 500;
+  color: var(--dim);
+  font-size: clamp(11px, 1.5cqw, 16px);
+  padding: 6px;
+  width: max-content;
+  max-width: 24%;
+  border-radius: 6px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+}
+.forest #plot .lit,
+.forest #plot .fork:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.forest #plot .job {
+  width: 26%;
+  padding: 7px 4px;
+  text-wrap: balance;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  font-size: clamp(12px, 1.7cqw, 18px);
+}
+.forest #plot .job b {
+  white-space: nowrap;
+}
+.forest[data-tree="2"] #plot .job,
+.forest[data-tree="6"] #plot .job,
+.forest[data-tree="7"] #plot .job {
+  width: 30%;
+  text-align: left;
+}
+.forest[data-tree="6"] #plot .fork,
+.forest[data-tree="6"] #plot .origin {
+  border-radius: 2px;
+  font-family: monospace;
+}
+.forest[data-tree="4"] #plot .job,
+.forest[data-tree="1"] #plot .job {
+  width: 21%;
+}
+.forest[data-tree="10"] #plot .fork {
+  border-radius: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .forest #plot.growing .job,
+  .forest #plot.growing .fork {
+    animation: bud 0.35s var(--delay) both;
+  }
+  @keyframes bud {
+    from {
+      opacity: 0;
+      scale: 0.98;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+}
+@media (max-width: 640px) {
+  .forest #plot {
+    height: 490px;
+  }
+  .forest #plot .job,
+  .forest #plot .fork {
+    font-size: 11px;
+    padding: 5px 2px;
+    hyphens: auto;
+  }
+  .forest #plot .origin {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .forest .testAnswer,
+  .forest .treeLegend {
+    font-size: 12px;
+  }
+}
