@@ -22,3 +22,9 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: python -m pytest -q
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Compare API, SQL and role scores on synthetic profiles
+        run: python -m tests.verify_dynamics
